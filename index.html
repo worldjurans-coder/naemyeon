@@ -66,10 +66,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const fmt=x=>{const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 // 주소 끝(#)에 지금 화면을 적어 두어, 유튜브에서 뒤로 가면 보던 목록으로 돌아온다
-// 새로 들어오면 늘 최신 영상부터, 유튜브에서 뒤로 왔을 때만 보던 자리로
+// 새로 들어오면 늘 상황·감정(탭 1)부터, 유튜브에서 뒤로 왔을 때만 보던 자리로
 const NAV=(performance.getEntriesByType('navigation')[0]||{}).type,back=NAV==='back_forward'||NAV==='reload';
-if(!back){ss.set('tab',0);ss.set('y',0);ss.set('nhome','');ss.set('nsort','')}
-let q='',view={},tab=+ss.get('tab')||0;
+if(!back){ss.set('tab',1);ss.set('y',0);ss.set('nhome','');ss.set('nsort','')}
+let q='',view={},tab=+(ss.get('tab')||1);
 const SN=V.map(()=>0);for(const s of S)SN[s[0]]++;
 const NEW=V.map((v,i)=>i).sort((a,b)=>(V[b][4]||'').localeCompare(V[a][4]||'')||V[b][1]-V[a][1]);
 // 인기순: 조회수 많은 순, 조회수를 모르는 영상은 맨 뒤
