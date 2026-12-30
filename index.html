@@ -59,7 +59,7 @@ header{border-bottom-color:transparent}body:has(#list:not([hidden])) header{bord
 .chips button:active,a.r:active{background:#2d3760}
 .chips .all{border-color:var(--acc);color:var(--acc)}.chips .all small{color:var(--acc)}
 .first{background:var(--acc);color:#2b2208;border-radius:16px}.first.fh{background:#2b2c4d;color:var(--hot)}
-.vd>button,.now button{border-radius:14px}.more{border-radius:16px}
+.vd>.sv{width:44px;height:48px;padding:0;border:0;background:none;margin:0 -8px 0 -4px}.vd>button,.now button{border-radius:14px}.more{border-radius:16px}
 a.r.last{background:#262e52}a.r em,a.r.hs time,a.r.hs span{color:var(--hot)}
 h2{font-size:15px}mark{background:#5c4c1f;color:#fff}</style></head><body>
 <div class="ti"><h1>내면소통</h1></div>
@@ -106,7 +106,7 @@ function hl(t,ws){if(!ws.length)return esc(t);let o='',i=0;const r=new RegExp(ws
 // 모은 장면: 이 브라우저에만 [영상, 초, 제목]으로 저장한다. 제목도 함께 두어 목차가 바뀌어도 남는다
 let MY=[],tt;try{MY=JSON.parse(localStorage.getItem('naemyeon_my')||'[]').filter(x=>Array.isArray(x)&&x.length===3)}catch(e){}
 const mk=x=>x[0]+'@'+x[1],has=k=>MY.some(x=>mk(x)===k);
-const star=k=>{const on=has(k);return'<button class="sv" data-sv="'+esc(k)+'" aria-pressed="'+on+'" aria-label="이 장면 모으기">'+(on?'★':'☆')+'</button>'};
+const star=(k,n)=>{const on=has(k);return'<button class="sv" data-sv="'+esc(k)+'" aria-pressed="'+on+'" aria-label="이 '+(n||'장면')+' 모으기">'+(on?'★':'☆')+'</button>'};
 const say=t=>{$('say').textContent=t;$('say').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('say').classList.remove('on'),1900)};
 function keep(k){const j=k.lastIndexOf('@'),id=k.slice(0,j),t=+k.slice(j+1),old=MY;
  if(has(k))MY=MY.filter(x=>mk(x)!==k);else{const i=V.findIndex(v=>v[0]===id),s=S.find(s=>s[0]===i&&s[1]===t);const x=GONE.get(k)||[id,t,s?clean(s[2]):'처음부터 보기'];MY=[...MY,x]}
@@ -129,7 +129,7 @@ function home(){
  else h=EN.map((e,i)=>[e,EC[i]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([e,n])=>'<button data-q="'+esc(e[0])+'">'+esc(e[0])+' <i>'+esc(e[1])+'</i><small>'+n+'</small></button>');
  $('chips').innerHTML=h.join('')}
 function vids(){const n=+ss.get('nhome')||20,last=ss.get('last'),pop=ss.get('nsort')==='pop',L=pop?POP:NEW;
- $('vids').innerHTML='<div class="so" role="group" aria-label="영상 순서">'+[['','날짜순',!pop],['pop','인기순',pop]].map(x=>'<button data-so="'+x[0]+'" aria-pressed="'+x[2]+'"'+(x[2]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>'+L.slice(0,n).map(i=>{const v=V[i],k=v[0]+'@0';return'<div class="vd"><a class="vp'+(k===last?' last':'')+'" data-k="'+k+'" href="'+url(i,0)+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><div><b>'+esc(v[2])+'</b><span>'+(v[4]||'').replace(/-/g,'.')+' · '+v[3]+(pop&&v[5]!=null?' · '+views(v[5]).replace(' ','&nbsp;'):'')+'</span></div></a>'+(SN[i]?'<button data-v="'+v[0]+'">목차</button>':'')+'</div>'}).join('')+(L.length>n?'<button class="more" data-nh="'+(n+20)+'">영상 더 보기 ('+(L.length-n)+'편 남음)</button>':'')}
+ $('vids').innerHTML='<div class="so" role="group" aria-label="영상 순서">'+[['','날짜순',!pop],['pop','인기순',pop]].map(x=>'<button data-so="'+x[0]+'" aria-pressed="'+x[2]+'"'+(x[2]?' class="on"':'')+'>'+x[1]+'</button>').join('')+'</div>'+L.slice(0,n).map(i=>{const v=V[i],k=v[0]+'@0';return'<div class="vd"><a class="vp'+(k===last?' last':'')+'" data-k="'+k+'" href="'+url(i,0)+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><div><b>'+esc(v[2])+'</b><span>'+(v[4]||'').replace(/-/g,'.')+' · '+v[3]+(pop&&v[5]!=null?' · '+views(v[5]).replace(' ','&nbsp;'):'')+'</span></div></a>'+(SN[i]?'<button data-v="'+v[0]+'">목차</button>':'')+star(k,'영상')+'</div>'}).join('')+(L.length>n?'<button class="more" data-nh="'+(n+20)+'">영상 더 보기 ('+(L.length-n)+'편 남음)</button>':'')}
 function find(){
  let test,ws=[],loose=false;const G=new Map(),put=(v,s)=>{if(!G.has(v))G.set(v,[]);if(s)G.get(v).push(s)};
  if(view.t){const t=AL[view.t]||view.t,g=GR.find(g=>g[0]===t),of=n=>[CAT[+view.c]||CAT[0],...CAT].flatMap(c=>c[1]).find(a=>a[0]===n),R=(g?g[1]:[t]).map(of).filter(Boolean).map(x=>[new RegExp(x[1]),new Set(NOT[x[0]]||[])]);for(const s of S)if(R.some(([r,no])=>r.test(s[2])&&!no.has(s[2])))put(s[0],s);return{G,ws}}
