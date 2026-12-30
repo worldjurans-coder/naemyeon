@@ -29,7 +29,7 @@ header>*,main{max-width:680px;margin-inline:auto}main{padding:0 16px}
 .now b.long{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.now button{white-space:nowrap}
 .first{display:flex;gap:12px;align-items:center;margin:14px 0 4px;padding:14px;border-radius:14px;background:var(--ts);color:#06241a;text-decoration:none}
 .first svg{flex:none;width:26px;height:26px}.first b{display:block;font-size:17px}.first span{display:block;font-size:14.5px;line-height:1.4}
-h2{font-size:14px;line-height:1.45;font-weight:600;color:var(--mut);margin:22px 0 4px}
+h2{font-size:14px;line-height:1.45;font-weight:600;color:var(--mut);margin:22px 0 4px}h2 time{display:block;font-size:13.5px;font-weight:400;margin-top:2px;font-variant-numeric:tabular-nums}
 a.r{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;min-height:50px;padding:12px 6px;margin:0 -6px;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;border-radius:4px}
 a.r time{color:var(--ts);font-weight:600;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 a.r span{font-size:16.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
@@ -98,7 +98,7 @@ function list(){if(view.v)return one();
  const f=ids.find(i=>G.get(i).length),fs=f==null?null:G.get(f)[0];
  let h=loose?'<p class="msg">딱 맞는 장면이 없어서 비슷한 장면을 보여 드려요.</p>':'';
  if(fs)h+='<a class="first" data-k="'+V[f][0]+'@'+fs[1]+'" href="'+url(f,fs[1])+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><div><b>바로 재생</b><span>'+esc(clean(fs[2]))+'</span></div></a>';
- for(const i of ids.slice(0,limit)){const v=V[i];h+='<h2>'+hl(v[2],G.get(i).length?[]:ws)+'</h2>';
+ for(const i of ids.slice(0,limit)){const v=V[i];h+='<h2>'+hl(v[2],G.get(i).length?[]:ws)+(v[4]?'<time datetime="'+v[4]+'">'+v[4].replace(/-/g,'.')+'</time>':'')+'</h2>';
   const rows=G.get(i).length?G.get(i):[[i,0,'처음부터 보기']];
   for(const s of rows){const k=v[0]+'@'+s[1];h+='<a class="r'+(k===last?' last':'')+'" data-k="'+k+'" href="'+url(i,s[1])+'"><time>▶ '+fmt(s[1])+'</time><span>'+hl(clean(s[2]),ws)+'</span></a>'}}
  if(ids.length>limit)h+='<button class="more" data-more="'+(limit+20)+'">영상 더 보기 ('+(ids.length-limit)+'편 남음)</button>';
