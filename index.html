@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>내면소통 장면 찾기</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#121212">
+<title>내면소통</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#171c33">
 <style>
 :root{color-scheme:dark;--bg:#121212;--fg:#f0f0f0;--mut:#a3a3a3;--line:#2a2a2a;--card:#1b1b1b;--acc:#7ab8ff;--ts:#6fdcae}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -39,7 +39,26 @@ a.r.last{background:#1d2a24}a.r.last span::after{content:" 방금 본 장면";co
 a.r em{font-style:normal;font-size:12.5px;color:#ffb86b;white-space:nowrap}a.r.hs{border-top:0;min-height:44px;padding-top:4px}a.r.hs time,a.r.hs span{color:#ffb86b;font-size:14.5px}.first.fh{background:#33240f;color:#ffd9a8;margin-top:8px}.msg.hm{flex-basis:100%;margin:0;font-size:14px}
 mark{background:#5b4a00;color:#fff;border-radius:3px}
 .more{display:block;width:100%;height:50px;margin:20px 0;border-radius:12px;border:1px solid #3a3a3a;background:var(--card)}
-.msg{color:var(--mut);margin:18px 0 0}</style></head><body>
+.msg{color:var(--mut);margin:18px 0 0}
+/* 새벽 하늘 디자인 */
+:root{--bg:#171c33;--fg:#e9ebf7;--mut:#a9b0cf;--line:#303858;--card:#222a49;--acc:#f2cf87;--ts:#f2cf87;--hot:#f4b6a8;--edge:#434c75}
+body{font-family:"Gowun Dodum",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-synthesis:none}
+b,h1,h2,.cats .on,.so .on,.chips.gr button,.vp b,a.r time{font-weight:400!important}
+.ti{max-width:680px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top)) 16px 6px}
+.ti h1{font-size:27px;line-height:1.3;margin:0;text-wrap:balance}
+body:has(#list:not([hidden])) .ti{display:none}
+header{border-bottom-color:transparent}body:has(#list:not([hidden])) header{border-bottom-color:var(--line)}
+.s input{background:#10142a;border-color:var(--edge);border-radius:16px}.s input::placeholder{color:var(--mut);opacity:1}
+.now button,.chips button,.so button,.vd>button,.more{border-color:var(--edge)}
+.cats{border-bottom-color:var(--line)}
+.chips.gr{gap:10px}.chips.gr button{border-color:transparent;border-radius:16px;min-height:66px;padding:14px;align-items:center}
+.chips button:active,a.r:active{background:#2d3760}
+.chips .all{border-color:var(--acc);color:var(--acc)}.chips .all small{color:var(--acc)}
+.first{background:var(--acc);color:#2b2208;border-radius:16px}.first.fh{background:#2b2c4d;color:var(--hot)}
+.vd>button,.now button{border-radius:14px}.more{border-radius:16px}
+a.r.last{background:#262e52}a.r em,a.r.hs time,a.r.hs span{color:var(--hot)}
+h2{font-size:15px}mark{background:#5c4c1f;color:#fff}</style></head><body>
+<div class="ti"><h1>내면소통</h1></div>
 <header><form class="s" id="f"><input id="q" type="search" enterkeyhint="search" placeholder="궁금한 것 찾기" aria-label="궁금한 것 찾기" autocomplete="off"><button type="button" id="clr" aria-label="지우기" hidden>✕</button></form>
 <div class="now" id="now" hidden><button id="back">‹ 키워드</button><div><b id="nT"></b><span id="nC"></span></div></div></header>
 <main id="home"><nav class="cats" id="cats"></nav><div id="vids"></div><div class="chips" id="chips"></div></main><main id="list" hidden></main>
